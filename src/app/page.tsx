@@ -1,69 +1,110 @@
-import Image from "next/image";
+import Link from "next/link";
+import Placeholder from "@/components/Placeholder";
+import CtaBand from "@/components/CtaBand";
+import { engagements, industries, services, site, steps } from "@/lib/site";
+
+const proof = [1, 2, 3];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <>
+      {/* Hero */}
+      <section className="container-x grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-24">
+        <div>
+          <p className="eyebrow">{site.tagline}</p>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl">
+            We build the infrastructure for growth <span className="text-accent-text">and run it with you.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="mt-5 max-w-xl text-lg text-muted">
+            Strategy, teams, programs and partnerships that turn ambition into steady, repeatable results for
+            organizations across {site.regions}.
           </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="btn btn-primary">Talk to Us</Link>
+            <a href="#services" className="btn btn-outline">What we do</a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <Placeholder label="Hero image: global network, skyline or infrastructure project" className="aspect-[4/3]" />
+      </section>
+
+      {/* Industries strip */}
+      <section aria-label="Industries we serve" className="bg-accent py-5 text-on-accent">
+        <ul className="container-x grid grid-cols-2 gap-3 text-center font-heading text-base font-semibold sm:grid-cols-3 lg:grid-cols-5">
+          {industries.map((i) => (
+            <li key={i.id}>{i.title}</li>
+          ))}
+        </ul>
+      </section>
+
+      {/* What we do */}
+      <section id="services" className="container-x py-16 lg:py-20">
+        <p className="eyebrow">What we do</p>
+        <h2 className="section-title">Everything behind a growing business</h2>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((s) => (
+            <Link key={s.id} href={`/services#${s.id}`} className="card block">
+              <div className="mb-4 h-1 w-10 bg-accent" aria-hidden="true" />
+              <h3 className="text-xl">{s.title}</h3>
+              <p className="mt-3 text-muted">{s.text}</p>
+            </Link>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* How we engage */}
+      <section className="bg-surface py-16 lg:py-20">
+        <div className="container-x">
+          <p className="eyebrow">How we engage</p>
+          <h2 className="section-title">Work with us the way that fits</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {engagements.map((e) => (
+              <Link key={e.id} href={`/approach#${e.id}`} className="card block">
+                <h3 className="text-xl">{e.title}</h3>
+                <p className="mt-3 text-muted">{e.text}</p>
+                <span className="mt-4 inline-block font-semibold text-accent-text">Learn more →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="container-x py-16 lg:py-20">
+        <p className="eyebrow">How it works</p>
+        <h2 className="section-title">From first call to results</h2>
+        <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {steps.map((s, i) => (
+            <li key={s.title} className="card">
+              <span className="grid size-12 place-items-center rounded-full bg-accent font-heading text-xl font-bold text-on-accent">
+                {i + 1}
+              </span>
+              <h3 className="mt-4 text-xl">{s.title}</h3>
+              <p className="mt-2 text-muted">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Proof (placeholders only: use real, approved results) */}
+      <section className="bg-surface py-16 lg:py-20">
+        <div className="container-x">
+          <p className="eyebrow">Proof</p>
+          <h2 className="section-title">Results our clients see</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {proof.map((n) => (
+              <figure key={n} className="card">
+                <p className="font-heading text-3xl font-bold text-accent-text">[RESULT {n}]</p>
+                <blockquote className="mt-3 text-muted">
+                  [PLACEHOLDER] Replace with a real result and quote from a client who has agreed to be featured.
+                </blockquote>
+                <figcaption className="mt-4 font-semibold">[CLIENT NAME], [SECTOR]</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   );
 }

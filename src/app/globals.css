@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
+/* ---------- Theme colours (edit here) ---------- */
+
+/* Light theme (default) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #eff3f8;
+  --surface: #e6eefb;
+  --card: #ffffff;
+  --text: #060d1c;
+  --muted: #3a4a66;
+  --line: #d3deee;
+  --accent: #01dcfe;      /* cyan: button and banner fills */
+  --on-accent: #060d1c;   /* ink text on top of cyan */
+  --accent-text: #2b59c3; /* royal blue used as text */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Dark theme: follows the system setting unless the visitor picked light */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #060d1c;
+    --surface: #0a193a;
+    --card: #0f2147;
+    --text: #eff3f8;
+    --muted: #a9b7d0;
+    --line: #1f3260;
+    --accent-text: #7fedff;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Dark theme: chosen with the toggle (keep in sync with the block above) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060d1c;
+  --surface: #0a193a;
+  --card: #0f2147;
+  --text: #eff3f8;
+  --muted: #a9b7d0;
+  --line: #1f3260;
+  --accent-text: #7fedff;
 }
+
+/* Expose the variables as Tailwind classes, e.g. bg-surface, text-muted */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --font-sans: var(--font-plex);
+  --font-heading: var(--font-schibsted);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem; /* keeps anchors clear of the sticky header */
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-schibsted), sans-serif;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Reusable pieces ---------- */
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full border-2 px-6 py-2 font-sans text-[15px] font-semibold transition;
+  }
+  .btn-primary {
+    @apply border-accent bg-accent text-on-accent hover:brightness-110;
+  }
+  .btn-outline {
+    @apply border-text text-text hover:bg-text hover:text-bg;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-card p-6 transition hover:-translate-y-1 hover:border-accent;
+  }
+  .eyebrow {
+    @apply mb-2 text-sm font-bold uppercase tracking-widest text-accent-text;
+  }
+  .section-title {
+    @apply text-3xl sm:text-4xl;
+  }
+}
+
+/* Theme toggle icons: moon in light mode, sun in dark mode */
+.theme-sun { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-moon { display: none; }
+}
+:root[data-theme="dark"] .theme-sun { display: block; }
+:root[data-theme="dark"] .theme-moon { display: none; }
