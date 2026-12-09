@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a193a"/><stop offset="0.55" stop-color="#2b59c3"/><stop offset="1" stop-color="#f4a76a"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16315f"/><stop offset="1" stop-color="#0a193a"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2247"/><stop offset="1" stop-color="#060d1c"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="860" cy="520" r="260" fill="url(#sun)"/>
+  <!-- far skyline -->
+  <g fill="#1b3a73" opacity=".7">
+    <rect x="40" y="520" width="90" height="380"/><rect x="150" y="440" width="70" height="460"/><rect x="240" y="500" width="110" height="400"/>
+    <rect x="380" y="400" width="80" height="500"/><rect x="480" y="470" width="100" height="430"/><rect x="620" y="430" width="70" height="470"/>
+    <rect x="720" y="510" width="120" height="390"/><rect x="870" y="450" width="80" height="450"/><rect x="980" y="490" width="100" height="410"/><rect x="1100" y="430" width="90" height="470"/>
+  </g>
+  <!-- bridge -->
+  <g stroke="#7fedff" stroke-opacity=".55" stroke-width="3" fill="none">
+    <path d="M0 640 H1200"/>
+    <path d="M200 640 Q400 420 600 640 Q800 420 1000 640"/>
+    <path d="M300 590V640M400 545V640M500 560V640M700 560V640M800 545V640M900 590V640"/>
+  </g>
+  <rect y="640" width="1200" height="14" fill="#0a193a"/>
+  <!-- near buildings -->
+  <g fill="url(#b1)">
+    <rect x="60" y="560" width="160" height="340"/><rect x="260" y="640" width="130" height="260"/><rect x="850" y="560" width="180" height="340"/><rect x="1060" y="620" width="140" height="280"/>
+  </g>
+  <g fill="url(#b2)">
+    <rect x="0" y="680" width="120" height="220"/><rect x="420" y="700" width="300" height="200"/><rect x="760" y="720" width="110" height="180"/>
+  </g>
+  <!-- windows -->
+  <g fill="#ffd98a" opacity=".85">
+    <rect x="85" y="590" width="14" height="18"/><rect x="125" y="590" width="14" height="18"/><rect x="165" y="590" width="14" height="18"/>
+    <rect x="85" y="640" width="14" height="18"/><rect x="165" y="680" width="14" height="18"/><rect x="885" y="600" width="14" height="18"/>
+    <rect x="935" y="600" width="14" height="18"/><rect x="985" y="650" width="14" height="18"/><rect x="885" y="700" width="14" height="18"/>
+    <rect x="290" y="680" width="14" height="18"/><rect x="340" y="730" width="14" height="18"/><rect x="1090" y="660" width="14" height="18"/>
+  </g>
+  <!-- crane -->
+  <g stroke="#7fedff" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M560 700V300M520 300H760M560 300L520 340M700 300V420M700 420l-18 30h36z"/>
+    <path d="M540 700V320M580 700V320M540 380h40M540 460h40M540 540h40M540 620h40" stroke-width="2.5"/>
+  </g>
+  <rect y="880" width="1200" height="20" fill="#060d1c"/>
+</svg>

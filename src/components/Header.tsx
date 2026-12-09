@@ -33,7 +33,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 px-3 pt-2 xl:pt-3">
+    <header className="sticky top-0 z-40 h-0 px-3 pt-2 xl:pt-3">
       <div ref={wrap} className="relative mx-auto w-full max-w-[1180px]" onMouseLeave={() => setActive(null)}>
         {/* Floating bar */}
         <div className="flex h-16 items-center gap-4 rounded-2xl border border-line bg-card pr-2 pl-4 shadow-[0_10px_40px_rgba(6,13,28,0.15)] xl:h-[76px] xl:pr-4 xl:pl-7">
@@ -53,7 +53,7 @@ export default function Header() {
                       onMouseEnter={() => setActive(hasMenu ? i : null)}
                       onFocus={() => setActive(hasMenu ? i : null)}
                       onClick={() => setActive(null)}
-                      className="flex h-10 items-center px-3 text-[15px] leading-none font-medium whitespace-nowrap transition-colors hover:text-muted"
+                      className={`flex h-10 items-center border-b-2 px-3 text-[15px] leading-none font-medium whitespace-nowrap transition-colors hover:border-accent ${active === i ? "border-accent" : "border-transparent"}`}
                     >
                       {item.label}
                       {hasMenu && (
@@ -75,7 +75,7 @@ export default function Header() {
             <a href={phoneHref} className="mr-2 hidden text-[15px] font-medium hover:text-muted md:inline">
               Call us
             </a>
-            <Link href="/contact" className="btn btn-primary hidden sm:inline-flex">
+            <Link href="/#contact" className="btn btn-primary hidden sm:inline-flex">
               Talk to Us
             </Link>
             <ThemeToggle />
@@ -171,7 +171,7 @@ export default function Header() {
               ))}
             </ul>
             <div className="flex flex-col gap-2 p-3 pt-0">
-              <Link href="/contact" onClick={closeAll} className="btn btn-primary">
+              <Link href="/#contact" onClick={closeAll} className="btn btn-primary">
                 Talk to Us
               </Link>
               <a href={phoneHref} className="btn btn-outline">Call us</a>
