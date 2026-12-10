@@ -168,3 +168,53 @@
   .float-a { animation: float-y 6s ease-in-out infinite; }
   .float-b { animation: float-y 7s 1s ease-in-out infinite; }
 }
+
+/* ---------- Header and footer motion ---------- */
+@layer components {
+  /* Link with a line that slides in from the left */
+  .link-slide {
+    @apply relative inline-block;
+  }
+  .link-slide::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-[#01dcfe] transition-transform duration-300;
+  }
+  .link-slide:hover::after,
+  .link-slide:focus-visible::after {
+    @apply scale-x-100;
+  }
+  .footer-wordmark {
+    background: linear-gradient(180deg, rgb(127 237 255 / 0.28), rgb(127 237 255 / 0));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes header-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
+  @keyframes item-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+  @keyframes orb { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(40px, -30px) scale(1.15); } }
+  @keyframes sheen { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+  .header-in { animation: header-in 0.9s cubic-bezier(0.33, 1, 0.68, 1) both; }
+  .panel-in { animation: panel-in 0.28s cubic-bezier(0.33, 1, 0.68, 1) both; transform-origin: top center; }
+  .item-in { animation: item-in 0.35s cubic-bezier(0.33, 1, 0.68, 1) both; }
+  .orb { animation: orb 14s ease-in-out infinite; }
+  .orb-2 { animation: orb 18s 3s ease-in-out infinite reverse; }
+  .sheen-line {
+    background: linear-gradient(90deg, transparent, #01dcfe, #2b59c3, #01dcfe, transparent);
+    background-size: 200% 100%;
+    animation: sheen 6s linear infinite;
+  }
+}
+
+/* Scroll-driven effects: progressive enhancement, ignored by browsers without support */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+    .scroll-progress { transform-origin: left; animation: progress linear both; animation-timeline: scroll(root); }
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}

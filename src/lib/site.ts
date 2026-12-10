@@ -7,6 +7,7 @@ export const site = {
   address: "[ADDRESS]",
   hours: "[HOURS]",
   regions: "[REGIONS SERVED]",
+  url: "https://example.com", // [REPLACE with the real domain: used by the sitemap]
 };
 
 export const phoneHref = `tel:${site.phone.replace(/[^+\d]/g, "")}`;
@@ -97,35 +98,62 @@ export type MenuGroup = { href: string; label: string; blurb?: string; children?
 
 export const navMenu: MenuGroup[] = [
   {
-    href: "/#services",
+    href: "/services",
     label: "What we do",
     blurb: "The infrastructure behind growing businesses.",
-    children: services.map((s) => ({ href: `/#${s.id}`, label: s.title })),
+    children: [
+      ...services.map((s) => ({ href: `/services/${s.id}`, label: s.title })),
+      { href: "/services", label: "All services" },
+    ],
   },
   {
-    href: "/#industries",
+    href: "/industries",
     label: "Industries",
     blurb: "Experience across sectors that build and move things.",
-    children: industries.map((i) => ({ href: "/#industries", label: i.title })),
+    children: [
+      ...industries.map((i) => ({ href: `/industries/${i.id}`, label: i.title })),
+      { href: "/industries", label: "All industries" },
+    ],
   },
   {
-    href: "/#process",
+    href: "/approach",
     label: "How we work",
     blurb: "A clear process from first call to results.",
     children: [
-      { href: "/#process", label: "Our process", text: "Discover, design, deploy, deliver" },
-      ...engagements.map((e) => ({ href: `/#${e.id}`, label: e.title })),
+      { href: "/approach", label: "Our process", text: "Discover, design, deploy, deliver" },
+      ...engagements.map((e) => ({ href: `/approach/${e.id}`, label: e.title })),
     ],
   },
-  { href: "/#proof", label: "Proof" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/proof", label: "Proof" },
+  {
+    href: "/about",
+    label: "Company",
+    blurb: "Who we are and how we work.",
+    children: [
+      { href: "/about", label: "About us" },
+      { href: "/about#why-us", label: "Why PDS Global" },
+      { href: "/faq", label: "FAQ" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
 ];
 
 // Flat list used by the footer.
 export const navLinks = [
-  { href: "/#services", label: "What we do" },
-  { href: "/#industries", label: "Industries" },
-  { href: "/#process", label: "How we work" },
-  { href: "/#proof", label: "Proof" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/services", label: "What we do" },
+  { href: "/industries", label: "Industries" },
+  { href: "/approach", label: "How we work" },
+  { href: "/proof", label: "Proof" },
+  { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+];
+
+/* ---------- Route list: every page in the site (used by the sitemap) ---------- */
+export const staticRoutes = ["/", "/services", "/industries", "/approach", "/proof", "/about", "/faq", "/contact"];
+export const allRoutes = [
+  ...staticRoutes,
+  ...services.map((s) => `/services/${s.id}`),
+  ...industries.map((i) => `/industries/${i.id}`),
+  ...engagements.map((e) => `/approach/${e.id}`),
 ];

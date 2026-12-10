@@ -1,16 +1,18 @@
-import { emailHref, phoneHref, site } from "@/lib/site";
+import Link from "next/link";
+import { phoneHref, site } from "@/lib/site";
 
 export default function CtaBand() {
   return (
-    <section id="contact" className="bg-accent py-14 text-on-accent">
-      <div className="container-x flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
+    <section className="hero-bg relative overflow-hidden py-16 text-white">
+      <div className="grid-lines absolute inset-0" aria-hidden="true" />
+      <div className="container-x relative flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
         <div>
-          <h2 className="section-title">Talk to the people who would run it with you</h2>
-          <p className="mt-2 text-lg">Book a short call, or phone us at {site.phone}.</p>
+          <h2 className="section-title max-w-xl">Talk to the people who would run it with you</h2>
+          <p className="mt-3 text-lg text-white/75">Book a short call, or phone us at {site.phone}.</p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <a href={emailHref} className="btn border-on-accent bg-on-accent text-white hover:opacity-90">Talk to Us</a>
-          <a href={phoneHref} className="btn border-on-accent hover:bg-on-accent hover:text-white">Call Now</a>
+          <Link href="/contact" className="btn btn-primary">Talk to Us</Link>
+          <a href={phoneHref} className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">Call Now</a>
         </div>
       </div>
     </section>
