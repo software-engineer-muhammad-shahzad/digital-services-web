@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
-import { navMenu, phoneHref } from "@/lib/site";
+import { emailHref, navMenu, phoneHref } from "@/lib/site";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -129,10 +129,10 @@ export default function Header() {
               <a href={phoneHref} className="link-slide mr-2 hidden text-[15px] font-medium md:inline">
                 Call us
               </a>
-              <Link href="/contact" className="btn btn-primary group hidden gap-2 overflow-hidden sm:inline-flex">
+              <a href={emailHref} className="btn btn-primary group hidden gap-2 overflow-hidden sm:inline-flex">
                 Talk to Us
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-              </Link>
+              </a>
               <ThemeToggle />
               <button
                 type="button"
@@ -227,7 +227,7 @@ export default function Header() {
                 ))}
               </ul>
               <div className="flex flex-col gap-2 p-3 pt-0">
-                <Link href="/contact" onClick={closeAll} className="btn btn-primary">Talk to Us</Link>
+                <a href={emailHref} onClick={closeAll} className="btn btn-primary">Talk to Us</a>
                 <a href={phoneHref} className="btn btn-outline">Call us</a>
               </div>
             </nav>

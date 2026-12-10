@@ -23,11 +23,11 @@ export default function Footer() {
           </h2>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href="/contact" className="btn btn-primary group gap-2">
+          <a href={emailHref} className="btn btn-primary group gap-2">
             Start a conversation
             <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
-          </Link>
-          <a href={emailHref} className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">Email us</a>
+          </a>
+          <a href={phoneHref} className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">Call us</a>
         </div>
       </div>
 

@@ -124,18 +124,6 @@ export const navMenu: MenuGroup[] = [
       ...engagements.map((e) => ({ href: `/approach/${e.id}`, label: e.title })),
     ],
   },
-  { href: "/proof", label: "Proof" },
-  {
-    href: "/about",
-    label: "Company",
-    blurb: "Who we are and how we work.",
-    children: [
-      { href: "/about", label: "About us" },
-      { href: "/about#why-us", label: "Why PDS Global" },
-      { href: "/faq", label: "FAQ" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
 ];
 
 // Flat list used by the footer.
@@ -143,14 +131,11 @@ export const navLinks = [
   { href: "/services", label: "What we do" },
   { href: "/industries", label: "Industries" },
   { href: "/approach", label: "How we work" },
-  { href: "/proof", label: "Proof" },
-  { href: "/about", label: "About" },
-  { href: "/faq", label: "FAQ" },
-  { href: "/contact", label: "Contact" },
 ];
 
 /* ---------- Route list: every page in the site (used by the sitemap) ---------- */
-export const staticRoutes = ["/", "/services", "/industries", "/approach", "/proof", "/about", "/faq", "/contact"];
+// Hidden for the demo (pages parked in src/_hidden): /proof, /about, /faq, /contact
+export const staticRoutes = ["/", "/services", "/industries", "/approach"];
 export const allRoutes = [
   ...staticRoutes,
   ...services.map((s) => `/services/${s.id}`),

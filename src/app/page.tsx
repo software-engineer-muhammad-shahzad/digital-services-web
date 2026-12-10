@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import NetworkGraphic from "@/components/NetworkGraphic";
 import CtaBand from "@/components/CtaBand";
-import { engagements, industries, services, site, steps } from "@/lib/site";
+import { emailHref, engagements, industries, services, site, steps } from "@/lib/site";
 
 const proof = [1, 2, 3];
 // Placeholder numbers: replace with real, verifiable figures before launch.
@@ -43,7 +43,7 @@ export default function Home() {
               organizations across {site.regions}.
             </p>
             <div className="fade-up-3 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="btn btn-primary">Talk to Us</Link>
+              <a href={emailHref} className="btn btn-primary">Talk to Us</a>
               <Link href="/services" className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">What we do</Link>
             </div>
           </div>

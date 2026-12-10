@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { phoneHref, site } from "@/lib/site";
+import { emailHref, phoneHref, site } from "@/lib/site";
 
 export default function CtaBand() {
   return (
@@ -11,7 +10,7 @@ export default function CtaBand() {
           <p className="mt-3 text-lg text-white/75">Book a short call, or phone us at {site.phone}.</p>
         </div>
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <Link href="/contact" className="btn btn-primary">Talk to Us</Link>
+          <a href={emailHref} className="btn btn-primary">Talk to Us</a>
           <a href={phoneHref} className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">Call Now</a>
         </div>
       </div>
