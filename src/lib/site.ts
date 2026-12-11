@@ -96,49 +96,17 @@ export const faqs = [
 export type MenuItem = { href: string; label: string; text?: string };
 export type MenuGroup = { href: string; label: string; blurb?: string; children?: MenuItem[] };
 
+// Dropdowns are hidden for now: plain links only. Parked pages live in src/_hidden.
 export const navMenu: MenuGroup[] = [
-  {
-    href: "/services",
-    label: "What we do",
-    blurb: "The infrastructure behind growing businesses.",
-    children: [
-      ...services.map((s) => ({ href: `/services/${s.id}`, label: s.title })),
-      { href: "/services", label: "All services" },
-    ],
-  },
-  {
-    href: "/industries",
-    label: "Industries",
-    blurb: "Experience across sectors that build and move things.",
-    children: [
-      ...industries.map((i) => ({ href: `/industries/${i.id}`, label: i.title })),
-      { href: "/industries", label: "All industries" },
-    ],
-  },
-  {
-    href: "/approach",
-    label: "How we work",
-    blurb: "A clear process from first call to results.",
-    children: [
-      { href: "/approach", label: "Our process", text: "Discover, design, deploy, deliver" },
-      ...engagements.map((e) => ({ href: `/approach/${e.id}`, label: e.title })),
-    ],
-  },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
 ];
 
-// Flat list used by the footer.
 export const navLinks = [
-  { href: "/services", label: "What we do" },
-  { href: "/industries", label: "Industries" },
-  { href: "/approach", label: "How we work" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
 ];
 
 /* ---------- Route list: every page in the site (used by the sitemap) ---------- */
-// Hidden for the demo (pages parked in src/_hidden): /proof, /about, /faq, /contact
-export const staticRoutes = ["/", "/services", "/industries", "/approach"];
-export const allRoutes = [
-  ...staticRoutes,
-  ...services.map((s) => `/services/${s.id}`),
-  ...industries.map((i) => `/industries/${i.id}`),
-  ...engagements.map((e) => `/approach/${e.id}`),
-];
+// Hidden for the demo (parked in src/_hidden): services, industries, approach, proof, faq, contact
+export const allRoutes = ["/", "/about"];

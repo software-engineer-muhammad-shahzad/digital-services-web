@@ -44,7 +44,7 @@ export default function Home() {
             </p>
             <div className="fade-up-3 mt-9 flex flex-col gap-3 sm:flex-row">
               <a href={emailHref} className="btn btn-primary">Talk to Us</a>
-              <Link href="/services" className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">What we do</Link>
+              <Link href="/about" className="btn border-white/40 text-white hover:bg-white hover:text-[#060d1c]">About us</Link>
             </div>
           </div>
 
@@ -106,7 +106,7 @@ export default function Home() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             id={first.id}
-            href={`/services/${first.id}`}
+            href="#services"
             className="hero-bg group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-2xl p-8 text-white sm:col-span-2 lg:row-span-2"
           >
             <div className="grid-lines absolute inset-0" aria-hidden="true" />
@@ -128,7 +128,7 @@ export default function Home() {
             <Link
               key={s.id}
               id={s.id}
-              href={`/services/${s.id}`}
+              href="#services"
               className={`card-lift group block ${i === rest.length - 1 ? "sm:col-span-2 lg:col-span-4" : ""}`}
             >
               <span className="font-heading text-3xl font-bold text-accent-text/30">{String(i + 2).padStart(2, "0")}</span>
@@ -147,7 +147,7 @@ export default function Home() {
           <h2 className="section-title max-w-2xl">Work with us the way that fits</h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {engagements.map((e) => (
-              <Link key={e.id} id={e.id} href={`/approach/${e.id}`} className="card-lift group block">
+              <Link key={e.id} id={e.id} href="#" className="card-lift group block">
                 <h3 className="text-xl">{e.title}</h3>
                 <p className="mt-3 text-muted">{e.text}</p>
                 <span className="mt-5 inline-flex items-center gap-1 font-semibold text-accent-text">

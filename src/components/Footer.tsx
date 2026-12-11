@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { emailHref, industries, navLinks, phoneHref, services, site } from "@/lib/site";
+import { emailHref, navLinks, phoneHref, site } from "@/lib/site";
 
 const linkClass = "link-slide text-white/70 transition-colors hover:text-white";
 
@@ -32,7 +32,7 @@ export default function Footer() {
       </div>
 
       {/* Link columns */}
-      <div className="container-x reveal relative grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr]">
+      <div className="container-x reveal relative grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr]">
         <div>
           <Logo light />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/70">
@@ -49,23 +49,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Footer: services">
-          <h2 className="mb-4 text-sm font-semibold tracking-widest text-[#7fedff] uppercase">What we do</h2>
-          <ul className="space-y-3 text-sm">
-            {services.map((s) => (
-              <li key={s.id}><Link href={`/services/${s.id}`} className={linkClass}>{s.title}</Link></li>
-            ))}
-          </ul>
-        </nav>
 
-        <nav aria-label="Footer: industries">
-          <h2 className="mb-4 text-sm font-semibold tracking-widest text-[#7fedff] uppercase">Industries</h2>
-          <ul className="space-y-3 text-sm">
-            {industries.map((i) => (
-              <li key={i.id}><Link href={`/industries/${i.id}`} className={linkClass}>{i.title}</Link></li>
-            ))}
-          </ul>
-        </nav>
 
         <address className="not-italic">
           <h2 className="mb-4 text-sm font-semibold tracking-widest text-[#7fedff] uppercase">Contact</h2>
