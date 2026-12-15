@@ -106,7 +106,7 @@ export default function Home() {
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Link
             id={first.id}
-            href="#services"
+            href={`/services/${first.id}`}
             className="hero-bg group relative flex min-h-72 flex-col justify-between overflow-hidden rounded-2xl p-8 text-white sm:col-span-2 lg:row-span-2"
           >
             <div className="grid-lines absolute inset-0" aria-hidden="true" />
@@ -128,7 +128,7 @@ export default function Home() {
             <Link
               key={s.id}
               id={s.id}
-              href="#services"
+              href={`/services/${s.id}`}
               className={`card-lift group block ${i === rest.length - 1 ? "sm:col-span-2 lg:col-span-4" : ""}`}
             >
               <span className="font-heading text-3xl font-bold text-accent-text/30">{String(i + 2).padStart(2, "0")}</span>

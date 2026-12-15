@@ -99,14 +99,18 @@ export type MenuGroup = { href: string; label: string; blurb?: string; children?
 // Dropdowns are hidden for now: plain links only. Parked pages live in src/_hidden.
 export const navMenu: MenuGroup[] = [
   { href: "/", label: "Home" },
+  { href: "/services", label: "What we do" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const navLinks = [
   { href: "/", label: "Home" },
+  { href: "/services", label: "What we do" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 /* ---------- Route list: every page in the site (used by the sitemap) ---------- */
-// Hidden for the demo (parked in src/_hidden): services, industries, approach, proof, faq, contact
-export const allRoutes = ["/", "/about"];
+// Hidden for the demo (parked in src/_hidden): industries, approach, proof, faq
+export const allRoutes = ["/", "/services", "/about", "/contact", ...services.map((s) => `/services/${s.id}`)];

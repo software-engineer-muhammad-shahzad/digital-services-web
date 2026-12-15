@@ -63,10 +63,10 @@ export default function ServicesPage() {
         <h2 className="section-title">Choose the model that fits</h2>
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {engagements.map((e) => (
-            <Link key={e.id} href={`/approach/${e.id}`} className="card-lift block">
+            <div key={e.id} className="card-lift">
               <h3 className="text-xl">{e.title}</h3>
               <p className="mt-3 text-muted">{e.text}</p>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
