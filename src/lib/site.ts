@@ -102,6 +102,7 @@ export const navMenu: MenuGroup[] = [
   { href: "/services", label: "What we do" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 export const navLinks = [
@@ -109,8 +110,9 @@ export const navLinks = [
   { href: "/services", label: "What we do" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+  { href: "/faq", label: "FAQ" },
 ];
 
 /* ---------- Route list: every page in the site (used by the sitemap) ---------- */
-// Hidden for the demo (parked in src/_hidden): industries, approach, proof, faq
-export const allRoutes = ["/", "/services", "/about", "/contact", ...services.map((s) => `/services/${s.id}`)];
+// Hidden for the demo (parked in src/_hidden): industries, approach, proof
+export const allRoutes = ["/", "/services", "/about", "/contact", "/faq", ...services.map((s) => `/services/${s.id}`)];
