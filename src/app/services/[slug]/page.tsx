@@ -19,7 +19,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
   if (!s) notFound();
   return (
     <DetailPage
-      section="What we do"
+      section="Services"
       title={s.title}
       text={s.text}
       overviewTitle="What this includes"

@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { engagements, services } from "@/lib/site";
 
-export const metadata: Metadata = { title: "What we do", description: "Six connected capabilities that turn plans into steady results." };
+export const metadata: Metadata = { title: "Services", description: "Explore fintech services, sales, customer support, after-hours coverage and dispatch operations from PDS Global." };
 
 const included = [
   { title: "A named lead", text: "One accountable person from kickoff to handover." },
@@ -17,14 +17,14 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="What we do"
-        title="The infrastructure behind growing businesses"
-        text="Six connected capabilities that turn plans into steady results. Use one, or all of them together."
+        eyebrow="Services"
+        title="Teams for every part of your business"
+        text="We can cover a single shift, manage a department or build a team around the way you work."
       />
 
       <section className="container-x py-16 lg:py-24">
         <p className="eyebrow">Capabilities</p>
-        <h2 className="section-title">Six ways we help</h2>
+        <h2 className="section-title">How we can help</h2>
         <div className="mt-12 grid gap-5">
           {services.map((s, i) => (
             <Link key={s.id} id={s.id} href={`/services/${s.id}`} className="card-lift grid scroll-mt-28 gap-6 md:grid-cols-[auto_1fr_1fr] md:items-center">

@@ -72,10 +72,17 @@ export default function Header() {
           slideAway ? "-translate-y-[130%]" : "translate-y-0"
         }`}
       >
-        <div ref={wrap} className="relative mx-auto w-full max-w-[1180px]" onMouseLeave={() => setActive(null)}>
+        <div
+          ref={wrap}
+          className="relative mx-auto w-full max-w-[1180px]"
+          onMouseLeave={() => setActive(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setActive(null);
+          }}
+        >
           {/* Floating bar */}
           <div
-            className={`flex items-center gap-4 rounded-2xl border pr-2 pl-4 transition-all duration-500 xl:pr-4 xl:pl-7 ${
+            className={`flex items-center gap-4 rounded-full border pr-2 pl-5 transition-all duration-500 xl:pr-3 xl:pl-8 ${
               scrolled
                 ? "h-14 border-line/70 bg-card/80 shadow-[0_14px_50px_rgba(6,13,28,0.28)] backdrop-blur-xl xl:h-[64px]"
                 : "h-16 border-line bg-card shadow-[0_10px_40px_rgba(6,13,28,0.15)] xl:h-[76px]"
@@ -85,7 +92,7 @@ export default function Header() {
 
             {/* Desktop menu */}
             <nav aria-label="Primary" className="hidden flex-1 justify-center xl:flex">
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center gap-1 rounded-full border border-line/70 bg-surface/60 p-1">
                 {navMenu.map((item, i) => {
                   const hasMenu = !!item.children;
                   const current = isCurrent(item.href);
@@ -99,8 +106,17 @@ export default function Header() {
                         aria-expanded={hasMenu ? active === i : undefined}
                         onMouseEnter={() => setActive(hasMenu ? i : null)}
                         onFocus={() => setActive(hasMenu ? i : null)}
+                        onKeyDown={(event) => {
+                          if (hasMenu && event.key === "ArrowDown") {
+                            event.preventDefault();
+                            setActive(i);
+                            requestAnimationFrame(() => wrap.current?.querySelector<HTMLAnchorElement>("#nav-panel a")?.focus());
+                          }
+                        }}
                         onClick={() => setActive(null)}
-                        className="group relative flex h-10 items-center px-3 text-[15px] leading-none font-medium whitespace-nowrap"
+                        className={`group relative flex h-10 items-center rounded-full px-4 text-[15px] leading-none font-medium whitespace-nowrap transition-all duration-300 ${
+                          current ? "bg-accent text-on-accent shadow-[0_4px_14px_rgba(1,220,254,0.35)]" : lit ? "bg-card text-text shadow-sm" : "text-muted hover:bg-card hover:text-text"
+                        }`}
                       >
                         {item.label}
                         {hasMenu && (
@@ -111,13 +127,6 @@ export default function Header() {
                             }`}
                           />
                         )}
-                        {/* underline that slides in from the left */}
-                        <span
-                          aria-hidden="true"
-                          className={`absolute inset-x-3 bottom-0 h-0.5 origin-left rounded-full bg-accent transition-transform duration-300 ease-out group-hover:scale-x-100 ${
-                            lit ? "scale-x-100" : "scale-x-0"
-                          }`}
-                        />
                       </Link>
                     </li>
                   );
@@ -129,7 +138,7 @@ export default function Header() {
               <a href={phoneHref} className="link-slide mr-2 hidden text-[15px] font-medium md:inline">
                 Call us
               </a>
-              <a href={emailHref} className="btn btn-primary group hidden gap-2 overflow-hidden sm:inline-flex">
+              <a href={emailHref} className="btn btn-primary group hidden gap-2 overflow-hidden rounded-full sm:inline-flex">
                 Talk to Us
                 <span className="inline-block transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
               </a>
@@ -154,7 +163,7 @@ export default function Header() {
             <div id="nav-panel" className="absolute inset-x-0 top-full hidden pt-2 xl:block">
               <div
                 key={group.label}
-                className="panel-in grid grid-cols-[1fr_2fr] gap-8 rounded-2xl border border-line bg-card/95 p-8 shadow-[0_24px_70px_rgba(6,13,28,0.3)] backdrop-blur-xl"
+                className="panel-in grid max-h-[calc(100dvh-7rem)] grid-cols-[1fr_2fr] gap-8 overflow-y-auto rounded-3xl border border-line bg-card/95 p-8 shadow-[0_30px_80px_rgba(6,13,28,0.35)] backdrop-blur-xl before:pointer-events-none before:absolute before:inset-x-10 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-accent before:to-transparent relative"
               >
                 <div>
                   <p className="eyebrow">{group.label}</p>
@@ -164,16 +173,19 @@ export default function Header() {
                     <span className="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
                   </Link>
                 </div>
-                <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
+                <ul className="grid grid-cols-2 gap-3">
                   {group.children.map((child, n) => (
                     <li key={child.label} className="item-in" style={{ animationDelay: `${n * 40}ms` }}>
                       <Link
                         href={child.href}
                         onClick={() => setActive(null)}
-                        className="group block rounded-lg border-l-2 border-transparent px-3 py-2.5 transition-all duration-200 hover:translate-x-1 hover:border-accent hover:bg-surface"
+                        className="group flex items-start gap-3 rounded-2xl border border-transparent p-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-line hover:bg-surface hover:shadow-md"
                       >
-                        <span className="block font-semibold">{child.label}</span>
-                        {child.text && <span className="block text-sm text-muted">{child.text}</span>}
+                        <span aria-hidden="true" className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-accent/15 text-sm font-bold text-accent-text transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">{String(n + 1).padStart(2, "0")}</span>
+                        <span>
+                          <span className="block font-semibold">{child.label}</span>
+                          {child.text && <span className="block text-sm text-muted">{child.text}</span>}
+                        </span>
                       </Link>
                     </li>
                   ))}
@@ -187,7 +199,7 @@ export default function Header() {
             <nav
               id="mobile-menu"
               aria-label="Mobile"
-              className="panel-in mt-2 max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-2xl border border-line bg-card shadow-[0_20px_60px_rgba(6,13,28,0.2)] xl:hidden"
+              className="panel-in mt-2 max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-3xl border border-line bg-card shadow-[0_20px_60px_rgba(6,13,28,0.2)] xl:hidden"
             >
               <ul className="p-3">
                 {navMenu.map((item, i) => (
@@ -208,6 +220,11 @@ export default function Header() {
                         </button>
                         {expanded === i && (
                           <ul className="pb-2 pl-2">
+                            <li>
+                              <Link href={item.href} onClick={closeAll} className="block px-2 py-2 font-semibold text-accent-text">
+                                View all {item.label.toLowerCase()}
+                              </Link>
+                            </li>
                             {item.children.map((child, n) => (
                               <li key={child.label} className="item-in" style={{ animationDelay: `${n * 35}ms` }}>
                                 <Link href={child.href} onClick={closeAll} className="block px-2 py-2 text-muted transition-transform hover:translate-x-1 hover:text-text">

@@ -18,40 +18,34 @@ export type Service = { id: string; title: string; text: string; points: string[
 
 export const services: Service[] = [
   {
-    id: "strategy",
-    title: "Commercial Strategy",
-    text: "Where you play, who you serve and the plan to get there, written down and ready to run.",
-    points: ["Market and opportunity mapping", "Positioning and offer design", "A 12-month plan with clear owners"],
+    id: "fintech",
+    title: "Fintech Services",
+    text: "Dedicated teams for financial technology companies: onboarding, account support, verification and day-to-day operations.",
+    points: ["Customer onboarding and account support", "Verification and back-office operations", "Teams trained on your products and compliance rules"],
   },
   {
-    id: "market-development",
-    title: "Market Development",
-    text: "Dedicated teams that open doors, build relationships and keep a healthy pipeline of opportunities.",
-    points: ["Targeted outreach to the right organizations", "Relationship building at decision level", "Pipeline you can forecast"],
+    id: "sales",
+    title: "Sales",
+    text: "Trained sales teams that find, qualify and close opportunities under your brand.",
+    points: ["Lead generation and qualification", "Inbound and outbound sales calls", "Pipeline reporting you can forecast from"],
   },
   {
-    id: "program-delivery",
-    title: "Program Delivery",
-    text: "Projects planned, staffed and delivered on time, with one accountable lead from kickoff to handover.",
-    points: ["Scoping, planning and mobilization", "Delivery management and quality control", "Handover and after-support"],
+    id: "customer-support",
+    title: "Customer Support",
+    text: "Friendly, knowledgeable support by phone, email and chat, so your customers always get an answer.",
+    points: ["Phone, email and chat coverage", "Quality checks and coaching", "Clear reporting on response times and satisfaction"],
   },
   {
-    id: "operations",
-    title: "Operations Infrastructure",
-    text: "The processes, tools and reporting that let a growing organization run smoothly day to day.",
-    points: ["Process design and documentation", "Systems set-up and integration", "Dashboards leadership can trust"],
+    id: "after-hours-support",
+    title: "After-Hours Support",
+    text: "Your business stays open when your office is closed: evenings, nights, weekends and holidays.",
+    points: ["Night, weekend and holiday coverage", "Urgent issues escalated to your team", "Full call and ticket summaries each morning"],
   },
   {
-    id: "partnerships",
-    title: "Partnerships & Channels",
-    text: "Trusted partners and channels in new regions, so you can grow without building everything yourself.",
-    points: ["Partner identification and vetting", "Agreements and onboarding", "Ongoing partner management"],
-  },
-  {
-    id: "performance",
-    title: "Performance & Growth",
-    text: "Measure what matters, fix what is slow and scale what works, every quarter.",
-    points: ["Targets, metrics and reviews", "Continuous improvement cycles", "Playbooks your own team can keep"],
+    id: "dispatch-operations",
+    title: "Dispatch Operations",
+    text: "Experienced dispatchers who plan, assign and track loads so your fleet keeps moving.",
+    points: ["Load planning and driver assignment", "Live tracking and check calls", "Documentation and issue resolution"],
   },
 ];
 
@@ -84,7 +78,7 @@ export const engagements: Engagement[] = [
 
 /* ---------- FAQ ---------- */
 export const faqs = [
-  { q: "What does PDS Global do?", a: "We build and run the commercial and delivery infrastructure that growing organizations rely on: strategy, market development, program delivery, operations and partnerships." },
+  { q: "What does PDS Global do?", a: "We run day-to-day operations for businesses across industries. Our teams handle fintech services, sales, customer support, after-hours coverage and dispatch. We can also build a team around your specific needs." },
   { q: "Who do you work with?", a: "Companies in logistics, infrastructure, energy, technology and industrial sectors. [CONFIRM TARGET CLIENTS]" },
   { q: "How do engagements start?", a: "With a short discovery call. We then agree a plan, a team and the measures of success before any work begins." },
   { q: "Do you work inside our systems?", a: "Yes. Our teams work in your tools and under your brand wherever that suits you best." },
@@ -92,27 +86,46 @@ export const faqs = [
   { q: "How is the work priced?", a: "[CONFIRM PRICING MODEL]" },
 ];
 
+/* ---------- About pages (shown in the About dropdown) ---------- */
+export const aboutPages = [
+  { id: "our-story", title: "Our Story", text: "Who we are, how we started and what we stand for. [ADD REAL STORY]", points: ["When and why we started", "The regions we cover", "The organizations we partner with"] },
+  { id: "our-values", title: "Our Values", text: "The principles behind how we work with clients and with each other.", points: ["Accountable: one lead owns each outcome", "Transparent: plain reporting, good or bad", "Built to last: playbooks your team can keep"] },
+  { id: "our-team", title: "Our Team", text: "The people who run your day-to-day. [ADD TEAM DETAILS]", points: ["Experienced leads for every program", "Trained, supervised and coached teams", "Quality checks on every account"] },
+  { id: "locations", title: "Locations", text: "Where we operate and the hours we cover. [ADD LOCATIONS]", points: ["Our offices and delivery centers", "Coverage across time zones", "Local support where you need it"] },
+  { id: "careers", title: "Careers", text: "Join a growing team. [ADD OPEN ROLES]", points: ["Open roles and how to apply", "Training and career growth", "Life at our company"] },
+];
+
 /* ---------- Header menu: items with `children` open a dropdown panel ---------- */
 export type MenuItem = { href: string; label: string; text?: string };
 export type MenuGroup = { href: string; label: string; blurb?: string; children?: MenuItem[] };
 
-// Dropdowns are hidden for now: plain links only. Parked pages live in src/_hidden.
+const moreItems: MenuItem[] = [
+  { href: "/industries", label: "Industries", text: "Sectors we work with" },
+  { href: "/approach", label: "How we work", text: "From first call to results" },
+  { href: "/proof", label: "Proof", text: "Results our clients see" },
+  { href: "/faq", label: "FAQ", text: "Answers to common questions" },
+  { href: "/contact", label: "Contact", text: "Talk to our team" },
+];
+
 export const navMenu: MenuGroup[] = [
   { href: "/", label: "Home" },
-  { href: "/services", label: "What we do" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/services", label: "What we do", blurb: "Every kind of business support, under one roof", children: services.map((s) => ({ href: `/services/${s.id}`, label: s.title, text: s.text.split(/[:.]/)[0] })) },
+  { href: "/about", label: "About", blurb: "The people and principles behind the work", children: aboutPages.map((a) => ({ href: `/about/${a.id}`, label: a.title, text: a.text.split(/[.\[]/)[0].trim() })) },
+  { href: "/industries", label: "More", blurb: "Everything else about PDS Global", children: moreItems },
 ];
 
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/services", label: "What we do" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/faq", label: "FAQ" },
+  ...moreItems.map(({ href, label }) => ({ href, label })),
 ];
 
 /* ---------- Route list: every page in the site (used by the sitemap) ---------- */
-// Hidden for the demo (parked in src/_hidden): industries, approach, proof
-export const allRoutes = ["/", "/services", "/about", "/contact", "/faq", ...services.map((s) => `/services/${s.id}`)];
+export const allRoutes = [
+  "/", "/services", "/about", ...moreItems.map((m) => m.href),
+  ...services.map((s) => `/services/${s.id}`),
+  ...aboutPages.map((a) => `/about/${a.id}`),
+  ...industries.map((i) => `/industries/${i.id}`),
+  ...engagements.map((e) => `/approach/${e.id}`),
+];

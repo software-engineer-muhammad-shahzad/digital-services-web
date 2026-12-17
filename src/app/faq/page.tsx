@@ -30,7 +30,7 @@ export default function FaqPage() {
           <h2 className="section-title">Where to go from here</h2>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {[
-              { href: "/services", t: "See what we do", d: "Six capabilities, in detail." },
+              { href: "/services", t: "View services", d: "Explore what each service includes." },
               { href: "/approach", t: "See how we work", d: "The four stages of every engagement." },
               { href: "/contact", t: "Ask us directly", d: "A short call is the quickest answer." },
             ].map((x) => (

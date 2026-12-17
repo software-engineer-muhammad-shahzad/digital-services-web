@@ -99,9 +99,9 @@ export default function Home() {
         </dl>
       </section>
 
-      {/* What we do: bento grid */}
+      {/* Services: bento grid */}
       <section id="services" className="defer container-x py-16 lg:py-24">
-        <p className="eyebrow">What we do</p>
+        <p className="eyebrow">Services</p>
         <h2 className="section-title max-w-2xl">Everything behind a growing business</h2>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           <Link
@@ -129,7 +129,7 @@ export default function Home() {
               key={s.id}
               id={s.id}
               href={`/services/${s.id}`}
-              className={`card-lift group block ${i === rest.length - 1 ? "sm:col-span-2 lg:col-span-4" : ""}`}
+              className={`card-lift group block ${i >= rest.length - 2 ? "lg:col-span-2" : ""}`}
             >
               <span className="font-heading text-3xl font-bold text-accent-text/30">{String(i + 2).padStart(2, "0")}</span>
               <h3 className="mt-2 text-xl">{s.title}</h3>

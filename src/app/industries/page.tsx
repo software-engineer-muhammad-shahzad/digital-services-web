@@ -52,7 +52,7 @@ export default function IndustriesPage() {
 
       <section className="container-x py-16 lg:py-24">
         <p className="eyebrow">Across every sector</p>
-        <h2 className="section-title">The same six capabilities</h2>
+        <h2 className="section-title">Services across industries</h2>
         <div className="mt-10 flex flex-wrap gap-3">
           {services.map((s) => (
             <Link key={s.id} href={`/services/${s.id}`} className="rounded-full border border-line bg-card px-5 py-2 font-medium hover:border-accent">
